@@ -42,48 +42,79 @@
     --app-font: "Mikhak", "Sahel", Tahoma, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   html, body {
-    width: 100%; min-height: 100vh;
-    background: #e9eaee; color: var(--text);
+    width: 100%;
+    min-height: 100vh;
+    background: #e9eaee;
+    color: var(--text);
     font-family: var(--app-font);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+
   body {
-    display: flex; flex-direction: column; align-items: center;
-    padding: 60px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 16px 40px;
     position: relative;
   }
+
   body::before {
     content: "";
-    position: fixed; top: 0; left: 0;
+    position: fixed;
+    top: 0; left: 0;
     width: 62vw; height: 58vh;
     background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0));
     clip-path: polygon(0 0, 100% 0, 0 100%);
-    pointer-events: none; z-index: 0;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .top-bar {
-    position: fixed; top: 16px; right: 20px; z-index: 10;
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 20;
   }
   .font-select {
-    appearance: none; -webkit-appearance: none;
-    background: #f8f9fa; border: 1px solid #dfe1e5; border-radius: 999px;
-    padding: 7px 16px; font-family: var(--app-font);
-    font-size: 13px; color: #3c4043; outline: none; cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #f8f9fa;
+    border: 1px solid #dfe1e5;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-family: var(--app-font);
+    font-size: 12px;
+    color: #3c4043;
+    outline: none;
+    cursor: pointer;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
 
   .search-container {
-    position: relative; z-index: 2;
-    width: 100%; max-width: 650px;
-    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .brand {
-    display: flex; align-items: baseline; justify-content: center;
-    direction: ltr; font-family: var(--app-font);
-    font-weight: 700; font-size: 64px; line-height: 1;
-    letter-spacing: -3px; user-select: none; margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    direction: ltr;
+    font-family: var(--app-font);
+    font-weight: 700;
+    font-size: clamp(38px, 9vw, 64px);
+    line-height: 1;
+    letter-spacing: clamp(-2px, -0.5vw, -3px);
+    user-select: none;
+    margin-bottom: 10px;
   }
   .brand span {
     display: inline-block;
@@ -99,112 +130,201 @@
 
   .brand-sub {
     font-family: var(--app-font);
-    font-weight: 400; font-size: 13px; color: #8a8d93;
-    margin-bottom: 26px;
+    font-weight: 400;
+    font-size: clamp(11px, 2.8vw, 13px);
+    color: #8a8d93;
+    margin-bottom: 22px;
+    text-align: center;
   }
 
   .search-box {
-    width: 100%; display: flex; align-items: center; height: 54px;
-    border: 1px solid #dfe1e5; border-radius: 999px; background: #fff;
-    padding: 0 18px; gap: 12px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: clamp(44px, 12vw, 54px);
+    border: 1px solid #dfe1e5;
+    border-radius: 999px;
+    background: #fff;
+    padding: 0 clamp(12px, 3vw, 18px);
+    gap: 10px;
     box-shadow: 0 1px 6px rgba(32,33,36,0.12);
     transition: box-shadow .2s, border-color .2s;
   }
-  .search-box:hover, .search-box:focus-within {
+  .search-box:hover,
+  .search-box:focus-within {
     box-shadow: 0 2px 12px rgba(32,33,36,0.18);
     border-color: rgba(223,225,229,0);
   }
-  .search-icon { width: 20px; height: 20px; flex: 0 0 20px; color: #9aa0a6; }
+  .search-icon {
+    width: clamp(18px, 5vw, 20px);
+    height: clamp(18px, 5vw, 20px);
+    flex: 0 0 auto;
+    color: #9aa0a6;
+  }
   #search-input {
-    flex: 1; min-width: 0; border: none; outline: none;
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
     background: transparent;
     font-family: var(--app-font);
-    font-size: 16px; color: #202124; text-align: right; direction: rtl; padding: 0;
+    font-size: clamp(14px, 4vw, 16px);
+    color: #202124;
+    text-align: right;
+    direction: rtl;
+    padding: 0;
   }
   #search-input::placeholder { color: #9aa0a6; }
 
   .clear-btn {
-    border: none; background: transparent; color: #9aa0a6;
-    font-size: 18px; cursor: pointer; padding: 0 4px; display: none;
+    border: none;
+    background: transparent;
+    color: #9aa0a6;
+    font-size: clamp(16px, 5vw, 18px);
+    cursor: pointer;
+    padding: 0 4px;
+    display: none;
+    flex-shrink: 0;
   }
   .clear-btn.visible { display: inline-block; }
 
   .search-buttons {
-    display: flex; gap: 12px; justify-content: center; margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
   }
   .g-btn {
-    background: #f8f9fa; border: 1px solid #f8f9fa;
-    border-radius: 6px; padding: 9px 20px;
-    font-family: var(--app-font); font-size: 13px; color: #3c4043;
-    cursor: pointer; transition: .15s;
+    background: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 8px;
+    padding: clamp(7px, 2vw, 9px) clamp(16px, 4vw, 22px);
+    font-family: var(--app-font);
+    font-size: clamp(12px, 3.6vw, 13px);
+    color: #3c4043;
+    cursor: pointer;
+    transition: .15s;
+    text-decoration: none;
+    display: inline-block;
   }
   .g-btn:hover {
-    border-color: #dadce0; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    border-color: #dadce0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
   }
 
   .results-area {
-    position: relative; z-index: 2;
-    width: 100%; max-width: 780px;
-    margin-top: 36px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    margin-top: 28px;
     display: none;
-    flex-direction: column; gap: 22px;
+    flex-direction: column;
+    gap: 20px;
   }
   .results-area.visible { display: flex; }
 
   .results-meta {
-    font-size: 13px; color: #70757a; text-align: right;
-    padding-bottom: 10px; border-bottom: 1px solid #dfe1e5;
+    font-size: clamp(11px, 3vw, 13px);
+    color: #70757a;
+    text-align: right;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dfe1e5;
   }
 
   .result-item {
     text-align: right;
     animation: fadeIn .3s ease both;
+    word-break: break-word;
   }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .result-source {
-    font-size: 13px; color: #5f6368; margin-bottom: 4px;
-    direction: ltr; text-align: right; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
+    font-size: clamp(11px, 3vw, 13px);
+    color: #5f6368;
+    margin-bottom: 4px;
+    direction: ltr;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .result-link {
-    font-size: 19px; color: #1a0dab; text-decoration: none;
-    font-weight: 700; display: block; margin-bottom: 4px;
+    font-size: clamp(15px, 4.2vw, 19px);
+    color: #1a0dab;
+    text-decoration: none;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
     font-family: var(--app-font);
+    line-height: 1.6;
   }
   .result-link:hover { text-decoration: underline; }
   .result-snippet {
-    font-size: 14px; color: #4d5156; line-height: 1.8;
+    font-size: clamp(12px, 3.4vw, 14px);
+    color: #4d5156;
+    line-height: 1.9;
     font-family: var(--app-font);
   }
 
   .status-msg {
-    text-align: center; font-size: 14px; color: #5f6368;
-    padding: 40px 20px;
+    text-align: center;
+    font-size: clamp(12px, 3.5vw, 14px);
+    color: #5f6368;
+    padding: 30px 14px;
     font-family: var(--app-font);
+    line-height: 2;
   }
   .spinner {
-    display: inline-block; width: 18px; height: 18px;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
     border: 2.5px solid rgba(66,133,244,0.25);
-    border-top-color: #4285F4; border-radius: 50%;
+    border-top-color: #4285F4;
+    border-radius: 50%;
     animation: spin .8s linear infinite;
-    vertical-align: middle; margin-left: 8px;
+    vertical-align: middle;
+    margin-left: 8px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .credit {
-    margin-top: 60px;
-    font-size: 11px; color: #8a8d93;
-    font-family: var(--app-font); direction: ltr; z-index: 2;
+    margin-top: 50px;
+    font-size: clamp(10px, 2.8vw, 11px);
+    color: #8a8d93;
+    font-family: var(--app-font);
+    direction: ltr;
+    z-index: 2;
+    text-align: center;
   }
   .credit strong { color: #4285F4; font-weight: 700; }
 
-  @media (max-width: 560px) {
-    .brand { font-size: 48px; }
-    .search-box { height: 48px; padding: 0 14px; }
-    body { padding-top: 50px; }
+  /* ریسپانسیو دقیق */
+  @media (max-width: 768px) {
+    body { padding: 58px 14px 32px; }
+    .results-area { margin-top: 22px; gap: 18px; }
+    .search-buttons { margin-top: 16px; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 54px 12px 28px; }
+    .top-bar { top: 8px; right: 10px; }
+    .font-select { padding: 5px 12px; font-size: 11px; }
+    .brand { margin-bottom: 8px; }
+    .brand-sub { margin-bottom: 18px; }
+    .search-buttons { gap: 8px; }
+    .g-btn { padding: 7px 16px; }
+    .results-area { margin-top: 20px; gap: 16px; }
+    .result-link { line-height: 1.7; }
+    .result-snippet { line-height: 1.85; }
+    .credit { margin-top: 36px; }
+  }
+  @media (max-width: 360px) {
+    body { padding: 50px 10px 24px; }
+    .search-buttons { flex-direction: column; width: 100%; }
+    .g-btn { width: 100%; text-align: center; }
   }
 </style>
 </head>
@@ -296,7 +416,6 @@
 
     searchBtn.addEventListener('click', doSearch);
 
-    // ===== SearXNG (متاجستجو با API عمومی) =====
     async function doSearch() {
       const query = sanitize(input.value);
       if (!query) { input.focus(); return; }
@@ -305,7 +424,6 @@
       resultsMeta.textContent = '';
       resultsList.innerHTML = '<div class="status-msg">در حال جستجو... <span class="spinner"></span></div>';
 
-      // چند نمونهٔ عمومی SearXNG (اگر یکی جواب نداد، بعدی)
       const searxInstances = [
         'https://searx.be',
         'https://search.bus-hit.me',
@@ -326,33 +444,22 @@
             renderResults(data.results, query, data.number_of_results || data.results.length);
             return;
           }
-        } catch (e) {
-          // این نمونه کار نکرد، برو بعدی
-        }
+        } catch (e) {}
       }
 
-      // اگر هیچکدام جواب نداد
       resultsList.innerHTML = `
         <div class="status-msg">
           ⚠️ متأسفانه سرور جستجو فعلاً پاسخ نداد.<br>
           <small>می‌توانی دوباره تلاش کنی یا از دکمه‌های زیر برای جستجو در موتورهای دیگر استفاده کنی.</small>
           <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
             <a class="g-btn" target="_blank" rel="noopener"
-               href="https://www.google.com/search?q=${encodeURIComponent(query)}">
-               Google
-            </a>
+               href="https://www.google.com/search?q=${encodeURIComponent(query)}">Google</a>
             <a class="g-btn" target="_blank" rel="noopener"
-               href="https://duckduckgo.com/?q=${encodeURIComponent(query)}">
-               DuckDuckGo
-            </a>
+               href="https://duckduckgo.com/?q=${encodeURIComponent(query)}">DuckDuckGo</a>
             <a class="g-btn" target="_blank" rel="noopener"
-               href="https://www.bing.com/search?q=${encodeURIComponent(query)}">
-               Bing
-            </a>
+               href="https://www.bing.com/search?q=${encodeURIComponent(query)}">Bing</a>
             <a class="g-btn" target="_blank" rel="noopener"
-               href="https://gerdoo.me/search?q=${encodeURIComponent(query)}">
-               گردو
-            </a>
+               href="https://gerdoo.me/search?q=${encodeURIComponent(query)}">گردو</a>
           </div>
         </div>
       `;
