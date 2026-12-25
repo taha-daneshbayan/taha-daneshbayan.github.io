@@ -37,107 +37,173 @@
   }
 
   :root {
+    --accent: #4285F4;
     --text: #202124;
     --app-font: "Mikhak", "Sahel", Tahoma, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 100%; min-height: 100vh; background: #e9eaee; color: var(--text);
-    font-family: var(--app-font); overflow-x: hidden;
+    width: 100%; min-height: 100vh;
+    background: #e9eaee; color: var(--text);
+    font-family: var(--app-font);
+    overflow-x: hidden;
   }
   body {
     display: flex; flex-direction: column; align-items: center;
-    padding: 60px 20px 40px; position: relative;
+    padding: 60px 20px 40px;
+    position: relative;
   }
   body::before {
-    content: ""; position: fixed; top: 0; left: 0; width: 62vw; height: 58vh;
+    content: "";
+    position: fixed; top: 0; left: 0;
+    width: 62vw; height: 58vh;
     background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0));
     clip-path: polygon(0 0, 100% 0, 0 100%);
     pointer-events: none; z-index: 0;
   }
-  .top-bar { position: fixed; top: 16px; right: 20px; z-index: 10; }
+
+  .top-bar {
+    position: fixed; top: 16px; right: 20px; z-index: 10;
+  }
   .font-select {
     appearance: none; -webkit-appearance: none;
     background: #f8f9fa; border: 1px solid #dfe1e5; border-radius: 999px;
-    padding: 7px 16px; font-family: var(--app-font); font-size: 13px;
-    color: #3c4043; outline: none; cursor: pointer;
+    padding: 7px 16px; font-family: var(--app-font);
+    font-size: 13px; color: #3c4043; outline: none; cursor: pointer;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
   }
+
   .search-container {
-    position: relative; z-index: 2; width: 100%; max-width: 700px;
+    position: relative; z-index: 2;
+    width: 100%; max-width: 650px;
     display: flex; flex-direction: column; align-items: center;
   }
+
   .brand {
     display: flex; align-items: baseline; justify-content: center;
     direction: ltr; font-family: var(--app-font);
     font-weight: 700; font-size: 64px; line-height: 1;
-    letter-spacing: -3px; user-select: none; margin-bottom: 10px;
+    letter-spacing: -3px; user-select: none; margin-bottom: 12px;
   }
   .brand span {
-    display: inline-block; transform: skewX(-10deg) rotate(-1.5deg);
+    display: inline-block;
+    transform: skewX(-10deg) rotate(-1.5deg);
     text-shadow: 0 1px 1px rgba(0,0,0,0.08);
   }
-  .brand .b1 { color: #4285F4; } .brand .b2 { color: #EA4335; }
-  .brand .b3 { color: #FBBC05; } .brand .b4 { color: #4285F4; }
-  .brand .b5 { color: #34A853; } .brand .b6 { color: #EA4335; }
+  .brand .b1 { color: #4285F4; }
+  .brand .b2 { color: #EA4335; }
+  .brand .b3 { color: #FBBC05; }
+  .brand .b4 { color: #4285F4; }
+  .brand .b5 { color: #34A853; }
+  .brand .b6 { color: #EA4335; }
+
   .brand-sub {
-    font-family: var(--app-font); font-weight: 400; font-size: 13px;
-    color: #8a8d93; margin-bottom: 26px;
+    font-family: var(--app-font);
+    font-weight: 400; font-size: 13px; color: #8a8d93;
+    margin-bottom: 26px;
   }
 
-  /* کانتینر جستجوی گوگل */
-  .gcse-search {
-    width: 100%;
+  .search-box {
+    width: 100%; display: flex; align-items: center; height: 54px;
+    border: 1px solid #dfe1e5; border-radius: 999px; background: #fff;
+    padding: 0 18px; gap: 12px;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.12);
+    transition: box-shadow .2s, border-color .2s;
   }
-  /* سفارشی‌سازی ظاهر CSE برای هماهنگی با تم */
-  .gsc-control-cse {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    font-family: var(--app-font) !important;
+  .search-box:hover, .search-box:focus-within {
+    box-shadow: 0 2px 12px rgba(32,33,36,0.18);
+    border-color: rgba(223,225,229,0);
   }
-  .gsc-input-box {
-    border-radius: 999px !important;
-    border: 1px solid #dfe1e5 !important;
-    height: 54px !important;
-    padding: 0 18px !important;
-    box-shadow: 0 1px 6px rgba(32,33,36,0.12) !important;
+  .search-icon { width: 20px; height: 20px; flex: 0 0 20px; color: #9aa0a6; }
+  #search-input {
+    flex: 1; min-width: 0; border: none; outline: none;
+    background: transparent;
+    font-family: var(--app-font);
+    font-size: 16px; color: #202124; text-align: right; direction: rtl; padding: 0;
   }
-  .gsc-input-box-focus {
-    box-shadow: 0 2px 12px rgba(32,33,36,0.18) !important;
+  #search-input::placeholder { color: #9aa0a6; }
+
+  .clear-btn {
+    border: none; background: transparent; color: #9aa0a6;
+    font-size: 18px; cursor: pointer; padding: 0 4px; display: none;
   }
-  .gsc-search-button-v2 {
-    border-radius: 999px !important;
-    padding: 12px 24px !important;
-    background: #4285F4 !important;
-    border: none !important;
-    margin-right: 8px !important;
+  .clear-btn.visible { display: inline-block; }
+
+  .search-buttons {
+    display: flex; gap: 12px; justify-content: center; margin-top: 22px;
   }
-  .gsc-result {
-    border-bottom: 1px solid #dfe1e5 !important;
+  .g-btn {
+    background: #f8f9fa; border: 1px solid #f8f9fa;
+    border-radius: 6px; padding: 9px 20px;
+    font-family: var(--app-font); font-size: 13px; color: #3c4043;
+    cursor: pointer; transition: .15s;
   }
-  .gs-title, .gs-title b {
-    color: #1a0dab !important;
-    font-family: var(--app-font) !important;
+  .g-btn:hover {
+    border-color: #dadce0; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
   }
-  .gs-snippet {
-    color: #4d5156 !important;
-    font-family: var(--app-font) !important;
-    line-height: 1.8 !important;
+
+  .results-area {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 780px;
+    margin-top: 36px;
+    display: none;
+    flex-direction: column; gap: 22px;
   }
-  .gsc-url-top, .gs-visibleUrl {
-    color: #5f6368 !important;
-    font-family: var(--app-font) !important;
+  .results-area.visible { display: flex; }
+
+  .results-meta {
+    font-size: 13px; color: #70757a; text-align: right;
+    padding-bottom: 10px; border-bottom: 1px solid #dfe1e5;
   }
+
+  .result-item {
+    text-align: right;
+    animation: fadeIn .3s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .result-source {
+    font-size: 13px; color: #5f6368; margin-bottom: 4px;
+    direction: ltr; text-align: right; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .result-link {
+    font-size: 19px; color: #1a0dab; text-decoration: none;
+    font-weight: 700; display: block; margin-bottom: 4px;
+    font-family: var(--app-font);
+  }
+  .result-link:hover { text-decoration: underline; }
+  .result-snippet {
+    font-size: 14px; color: #4d5156; line-height: 1.8;
+    font-family: var(--app-font);
+  }
+
+  .status-msg {
+    text-align: center; font-size: 14px; color: #5f6368;
+    padding: 40px 20px;
+    font-family: var(--app-font);
+  }
+  .spinner {
+    display: inline-block; width: 18px; height: 18px;
+    border: 2.5px solid rgba(66,133,244,0.25);
+    border-top-color: #4285F4; border-radius: 50%;
+    animation: spin .8s linear infinite;
+    vertical-align: middle; margin-left: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   .credit {
-    margin-top: 50px; font-size: 11px; color: #8a8d93;
+    margin-top: 60px;
+    font-size: 11px; color: #8a8d93;
     font-family: var(--app-font); direction: ltr; z-index: 2;
   }
   .credit strong { color: #4285F4; font-weight: 700; }
 
   @media (max-width: 560px) {
     .brand { font-size: 48px; }
+    .search-box { height: 48px; padding: 0 14px; }
     body { padding-top: 50px; }
   }
 </style>
@@ -146,7 +212,7 @@
 
   <div class="top-bar">
     <select id="font-select" class="font-select">
-      <option value="Mikhak">میخک (Mikhak)</option>
+      <option value="Mikhak">میکا (Mikhak)</option>
       <option value="Rooyin">رویین (Rooyin)</option>
       <option value="Sahel">ساحل (Sahel)</option>
     </select>
@@ -154,26 +220,176 @@
 
   <div class="search-container">
     <div class="brand" aria-label="Danesh">
-      <span class="b1">D</span><span class="b2">a</span><span class="b3">n</span>
-      <span class="b4">e</span><span class="b5">s</span><span class="b6">h</span>
+      <span class="b1">D</span>
+      <span class="b2">a</span>
+      <span class="b3">n</span>
+      <span class="b4">e</span>
+      <span class="b5">s</span>
+      <span class="b6">h</span>
     </div>
     <div class="brand-sub">جستجوگر وب</div>
 
-    <!-- ✅ کامپوننت رسمی گوگل — نتایج واقعی گوگل را داخل صفحه رندر می‌کند -->
-    <script async src="https://cse.google.com/cse.js?cx=YOUR_CX_ID"></script>
-    <div class="gcse-search"></div>
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="search-input" type="text" placeholder="جستجو در وب..." autocomplete="off">
+      <button class="clear-btn" id="clear-btn" title="پاک کردن">✕</button>
+    </div>
+
+    <div class="search-buttons">
+      <button class="g-btn" id="search-btn">جستجوی Danesh</button>
+    </div>
+
+    <div class="results-area" id="results-area">
+      <div class="results-meta" id="results-meta"></div>
+      <div id="results-list"></div>
+    </div>
   </div>
 
   <div class="credit">Made by <strong>Taha Danesh Bayan</strong> — Danesh Search</div>
 
   <script>
-    // تغییر فونت کل صفحه
+  (function() {
+    'use strict';
+
+    const input = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const clearBtn = document.getElementById('clear-btn');
     const fontSelect = document.getElementById('font-select');
-    function applyFont(name) {
-      document.documentElement.style.setProperty('--app-font', `"${name}", Tahoma, sans-serif`);
+    const resultsArea = document.getElementById('results-area');
+    const resultsList = document.getElementById('results-list');
+    const resultsMeta = document.getElementById('results-meta');
+
+    async function applyFont(fontName) {
+      try {
+        await document.fonts.load(`1em "${fontName}"`);
+        await document.fonts.ready;
+      } catch (e) {}
+      document.documentElement.style.setProperty('--app-font', `"${fontName}", Tahoma, sans-serif`);
     }
+
     fontSelect.addEventListener('change', () => applyFont(fontSelect.value));
-    applyFont('Mikhak');
+    Promise.all([
+      document.fonts.load('1em "Mikhak"'),
+      document.fonts.load('1em "Rooyin"'),
+      document.fonts.load('1em "Sahel"')
+    ]).then(() => applyFont(fontSelect.value)).catch(() => {});
+
+    function sanitize(q) { return q.trim().replace(/[<>]/g, ''); }
+
+    input.addEventListener('input', () => {
+      clearBtn.classList.toggle('visible', input.value.length > 0);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      clearBtn.classList.remove('visible');
+      resultsArea.classList.remove('visible');
+      input.focus();
+    });
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    });
+
+    searchBtn.addEventListener('click', doSearch);
+
+    // ===== SearXNG (متاجستجو با API عمومی) =====
+    async function doSearch() {
+      const query = sanitize(input.value);
+      if (!query) { input.focus(); return; }
+
+      resultsArea.classList.add('visible');
+      resultsMeta.textContent = '';
+      resultsList.innerHTML = '<div class="status-msg">در حال جستجو... <span class="spinner"></span></div>';
+
+      // چند نمونهٔ عمومی SearXNG (اگر یکی جواب نداد، بعدی)
+      const searxInstances = [
+        'https://searx.be',
+        'https://search.bus-hit.me',
+        'https://priv.au',
+        'https://searx.tiekoetter.com',
+        'https://opnxng.com',
+        'https://search.inetol.net',
+        'https://searxng.world'
+      ];
+
+      for (const base of searxInstances) {
+        try {
+          const url = `${base}/search?q=${encodeURIComponent(query)}&format=json&language=fa&safesearch=1`;
+          const res = await fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && Array.isArray(data.results) && data.results.length) {
+            renderResults(data.results, query, data.number_of_results || data.results.length);
+            return;
+          }
+        } catch (e) {
+          // این نمونه کار نکرد، برو بعدی
+        }
+      }
+
+      // اگر هیچکدام جواب نداد
+      resultsList.innerHTML = `
+        <div class="status-msg">
+          ⚠️ متأسفانه سرور جستجو فعلاً پاسخ نداد.<br>
+          <small>می‌توانی دوباره تلاش کنی یا از دکمه‌های زیر برای جستجو در موتورهای دیگر استفاده کنی.</small>
+          <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <a class="g-btn" target="_blank" rel="noopener"
+               href="https://www.google.com/search?q=${encodeURIComponent(query)}">
+               Google
+            </a>
+            <a class="g-btn" target="_blank" rel="noopener"
+               href="https://duckduckgo.com/?q=${encodeURIComponent(query)}">
+               DuckDuckGo
+            </a>
+            <a class="g-btn" target="_blank" rel="noopener"
+               href="https://www.bing.com/search?q=${encodeURIComponent(query)}">
+               Bing
+            </a>
+            <a class="g-btn" target="_blank" rel="noopener"
+               href="https://gerdoo.me/search?q=${encodeURIComponent(query)}">
+               گردو
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResults(results, query, total) {
+      resultsMeta.textContent = `حدود ${total} نتیجه برای «${query}»`;
+      resultsList.innerHTML = '';
+
+      results.slice(0, 20).forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'result-item';
+
+        let hostname = '';
+        try { hostname = new URL(r.url).hostname.replace(/^www\./, ''); } catch (e) {}
+        const path = r.url ? r.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+
+        item.innerHTML = `
+          <div class="result-source">${escapeHtml(hostname || path)}</div>
+          <a class="result-link" href="${escapeAttr(r.url || '#')}" target="_blank" rel="noopener">
+            ${escapeHtml(r.title || 'بدون عنوان')}
+          </a>
+          <div class="result-snippet">${escapeHtml(r.content || '')}</div>
+        `;
+        resultsList.appendChild(item);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escapeAttr(s) { return escapeHtml(s).replace(/'/g, '&#39;'); }
+
+    input.focus();
+  })();
   </script>
 </body>
 </html>
